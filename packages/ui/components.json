@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "base-lyra",
+  "rsc": false,
+  "tsx": true,
+  "tailwind": {
+    "config": "",
+    "css": "src/styles/globals.css",
+    "baseColor": "neutral",
+    "cssVariables": true,
+    "prefix": ""
+  },
+  "iconLibrary": "lucide",
+  "aliases": {
+    "components": "@prompt-dojo/ui/components",
+    "utils": "@prompt-dojo/ui/lib/utils",
+    "hooks": "@prompt-dojo/ui/hooks",
+    "lib": "@prompt-dojo/ui/lib",
+    "ui": "@prompt-dojo/ui/components"
+  },
+  "menuColor": "default",
+  "menuAccent": "subtle",
+  "registries": {}
+}

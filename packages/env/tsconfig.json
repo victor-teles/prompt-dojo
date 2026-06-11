@@ -1,0 +1,3 @@
+{
+  "extends": "@prompt-dojo/config/tsconfig.base.json"
+}

@@ -1,0 +1,28 @@
+{
+  "name": "@prompt-dojo/api",
+  "type": "module",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "default": "./src/*.ts"
+    }
+  },
+  "scripts": {},
+  "dependencies": {
+    "@ai-sdk/google": "^3.0.80",
+    "@prompt-dojo/db": "workspace:*",
+    "@prompt-dojo/env": "workspace:*",
+    "@trpc/client": "catalog:",
+    "@trpc/server": "catalog:",
+    "ai": "^6.0.200",
+    "dotenv": "catalog:",
+    "drizzle-orm": "^0.45.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@prompt-dojo/config": "workspace:*",
+    "typescript": "catalog:"
+  }
+}

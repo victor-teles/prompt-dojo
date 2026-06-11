@@ -1,0 +1,463 @@
+@import "@prompt-dojo/ui/globals.css";
+
+/* Dojo arena */
+.dojo-arena-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dojo-arena-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.dojo-kbd {
+  display: inline-flex;
+  min-width: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.25rem;
+  border: 1px solid var(--border);
+  background: var(--muted);
+  padding: 0.125rem 0.375rem;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.65rem;
+  line-height: 1;
+  color: var(--muted-foreground);
+}
+
+.dojo-arena {
+  position: relative;
+  height: 22rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  outline: none;
+}
+
+.dojo-arena--focusable {
+  cursor: pointer;
+}
+
+.dojo-arena--focusable:focus-visible {
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px color-mix(in oklch, var(--primary) 50%, transparent);
+}
+
+.dojo-arena--focused {
+  border-color: color-mix(in oklch, var(--primary) 35%, var(--border));
+}
+
+.dojo-arena-floor {
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in oklch, var(--muted) 40%, var(--background));
+  background-image:
+    radial-gradient(circle at 50% 120%, color-mix(in oklch, var(--primary) 8%, transparent), transparent 55%),
+    linear-gradient(
+      to right,
+      color-mix(in oklch, var(--border) 60%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--border) 60%, transparent) 1px,
+      transparent 1px
+    );
+  background-size:
+    100% 100%,
+    2.5rem 2.5rem,
+    2.5rem 2.5rem;
+  background-position: center;
+}
+
+.dojo-arena-empty {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.dojo-arena-focus-hint {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  z-index: 20;
+  display: flex;
+  translate: -50% 0;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: color-mix(in oklch, var(--background) 92%, transparent);
+  padding: 0.375rem 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+.dojo-live-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--muted-foreground);
+}
+
+.dojo-live-dot--on {
+  background: oklch(0.62 0.19 145);
+}
+
+.dojo-live-dot--sync {
+  background: oklch(0.72 0.16 75);
+  animation: dojo-sync-pulse 1.2s ease-out infinite;
+}
+
+@keyframes dojo-sync-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.dojo-roster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.dojo-roster-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 0.125rem 0.5rem 0.125rem 0.25rem;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--foreground);
+}
+
+.dojo-roster-chip--self {
+  border-color: color-mix(in oklch, var(--primary) 40%, var(--border));
+  background: color-mix(in oklch, var(--primary) 6%, var(--background));
+}
+
+.dojo-typing-dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: oklch(0.62 0.19 145);
+}
+
+.dojo-character {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.dojo-character-spotlight {
+  position: absolute;
+  bottom: 0.25rem;
+  width: 3.5rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background: color-mix(in oklch, var(--primary) 25%, transparent);
+  filter: blur(4px);
+}
+
+.dojo-character-body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 9999px;
+  border: 2px solid var(--character-accent, var(--border));
+  background: var(--background);
+}
+
+.dojo-character--self .dojo-character-body {
+  width: 3.75rem;
+  height: 3.75rem;
+  border-width: 2.5px;
+  box-shadow: 0 0 0 3px color-mix(in oklch, var(--primary) 18%, transparent);
+}
+
+.dojo-character--typing .dojo-character-body {
+  box-shadow: 0 0 0 2px color-mix(in oklch, var(--character-accent) 35%, transparent);
+}
+
+.dojo-character-label {
+  margin-top: 0.375rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.dojo-character-name {
+  max-width: 6.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 9999px;
+  background: var(--foreground);
+  padding: 0.125rem 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--background);
+}
+
+.dojo-character-typing {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.dojo-typing-dots {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.dojo-typing-dots span {
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: var(--muted-foreground);
+  animation: dojo-typing 1s ease-in-out infinite;
+}
+
+.dojo-typing-dots span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.dojo-typing-dots span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes dojo-typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dojo-character {
+    transition: none;
+  }
+
+  .dojo-live-dot--sync,
+  .dojo-typing-dots span {
+    animation: none;
+  }
+}
+
+/* Live Cursor Arena */
+.cursor-arena-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cursor-arena-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cursor-arena {
+  position: relative;
+  height: 20rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.cursor-arena--hit {
+  animation: cursor-hit-flash 0.35s ease-out;
+}
+
+.cursor-arena--out {
+  cursor: default;
+}
+
+.cursor-arena-floor {
+  position: absolute;
+  inset: 0;
+  background-color: color-mix(in oklch, var(--muted) 35%, var(--background));
+  background-image:
+    radial-gradient(circle at 50% 100%, color-mix(in oklch, var(--destructive) 6%, transparent), transparent 50%),
+    linear-gradient(to right, color-mix(in oklch, var(--border) 50%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--border) 50%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 2rem 2rem, 2rem 2rem;
+}
+
+.cursor-arena-meteor-sprite,
+.cursor-arena-flame-sprite {
+  position: absolute;
+  z-index: 5;
+  translate: -50% -50%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.cursor-arena-meteor-sprite {
+  object-fit: contain;
+}
+
+.cursor-arena-projectile {
+  position: absolute;
+  z-index: 25;
+  width: 18px;
+  height: 4px;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  background: linear-gradient(to right, oklch(0.95 0.18 95), oklch(0.78 0.2 55));
+  outline: 1px solid oklch(0.55 0.14 45);
+  pointer-events: none;
+}
+
+.cursor-arena-projectile::after {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 14px;
+  height: 2px;
+  translate: 0 -50%;
+  border-radius: 9999px;
+  background: linear-gradient(to left, oklch(0.82 0.16 70 / 0.9), transparent);
+}
+
+.cursor-arena-flame-sprite {
+  z-index: 6;
+}
+
+.cursor-arena-eliminated {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in oklch, var(--background) 75%, transparent);
+  text-align: center;
+}
+
+.cursor-player {
+  position: absolute;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cursor-player--self {
+  z-index: 20;
+}
+
+.cursor-player--hit .cursor-player-pointer {
+  filter: brightness(1.4) saturate(0.4);
+}
+
+.cursor-player-pointer {
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 14px solid var(--cursor-accent, var(--primary));
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.25));
+  rotate: -30deg;
+}
+
+.cursor-player-label {
+  margin-top: 0.25rem;
+  max-width: 5.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-radius: 9999px;
+  background: var(--foreground);
+  padding: 0.1rem 0.45rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--background);
+}
+
+.cursor-arena-roster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.cursor-roster-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 0.1rem 0.45rem 0.1rem 0.2rem;
+  font-size: 0.62rem;
+  font-weight: 500;
+}
+
+.cursor-roster-chip--self {
+  border-color: color-mix(in oklch, var(--primary) 35%, var(--border));
+}
+
+@keyframes cursor-hit-flash {
+  0% {
+    box-shadow: inset 0 0 0 0 color-mix(in oklch, var(--destructive) 0%, transparent);
+  }
+  40% {
+    box-shadow: inset 0 0 0 4px color-mix(in oklch, var(--destructive) 45%, transparent);
+  }
+  100% {
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-arena-meteor-sprite,
+  .cursor-arena-flame-sprite,
+  .cursor-arena--hit {
+    animation: none;
+  }
+}
